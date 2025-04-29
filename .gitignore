@@ -14,3 +14,6 @@ compile_flags.txt
 .zed
 .nova
 *~
+.direnv
+.envrc
+result
