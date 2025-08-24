@@ -6,18 +6,20 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1745782433,
-        "narHash": "sha256-Cie5vixqbVkcCwJUZE2TVz78lOaDWpAf2EIGvmAHuo4=",
-        "owner": "jesseDMoore1994",
-        "repo": "mbedtls",
-        "rev": "0629b8353655e304731a44a09b09fa863b3b52cf",
-        "type": "github"
+        "lastModified": 1756065414,
+        "narHash": "sha256-dN7ey2WUFrFwB+VFC6dsNXyXY/g4hx8LXm+dIslZLIw=",
+        "ref": "nix3.6.4",
+        "rev": "b8ee14d6c91bb9d370430b6fe10acb0046f2a8b3",
+        "revCount": 32158,
+        "submodules": true,
+        "type": "git",
+        "url": "ssh://git@github.com/jesseDMoore1994/mbedtls.git"
       },
       "original": {
-        "owner": "jesseDMoore1994",
-        "ref": "nix3.6.3",
-        "repo": "mbedtls",
-        "type": "github"
+        "ref": "nix3.6.4",
+        "submodules": true,
+        "type": "git",
+        "url": "ssh://git@github.com/jesseDMoore1994/mbedtls.git"
       }
     },
     "nixpkgs": {
@@ -37,11 +39,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1745783151,
-        "narHash": "sha256-kwcNyZiBxsjUVp3HBZJ8GIX9GW8layW2ScOOjqKCjgY=",
+        "lastModified": 1756066536,
+        "narHash": "sha256-XV19yMQ2OiZrirRgX8tr09YeQQrlJXxbY30YzaoebQs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "215556684ac441d589b267de275a00cb8a8826c4",
+        "rev": "ea26e8f23ffe674172ab68c46337b5543c7ccbbb",
         "type": "github"
       },
       "original": {

@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs";
     utils.url = "github:numtide/flake-utils";
-    mbedtls.url = "github:jesseDMoore1994/mbedtls/nix3.6.3";
+    mbedtls.url = "git+ssh://git@github.com/jesseDMoore1994/mbedtls.git?ref=nix3.6.4&submodules=1";
   };
 
   outputs = { self, nixpkgs, mbedtls, ... }@inputs: inputs.utils.lib.eachSystem [
