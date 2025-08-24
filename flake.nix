@@ -33,6 +33,9 @@
           mkdir tmp $out
           DESTDIR=$(realpath tmp) ninja install
           cp -r tmp/var/empty/local/* $out
+          pwd
+          ls
+          cp ../LICENSE.txt $out
         '';
       };
   in rec {
