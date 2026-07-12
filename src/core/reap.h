@@ -56,6 +56,12 @@ struct nni_reap_list {
 
 extern void nni_reap(nni_reap_list *, void *);
 
+// nni_reap_set_alloc_context sets the allocator context and optional
+// acquire/release callbacks for the reaper to use when processing items.
+// This allows custom allocators to synchronize cleanup with allocation.
+extern void nni_reap_set_alloc_context(
+    void *context, void (*acquire_fn)(void *), void (*release_fn)(void *));
+
 // nni_reap_sys_drain waits for the reap queue to be drained.
 // It returns true if it found anything to wait for.
 extern bool nni_reap_sys_drain(void);

@@ -20,6 +20,10 @@ static nni_mtx        reap_mtx;
 static nni_cv         reap_work_cv;
 static nni_cv         reap_empty_cv;
 
+static void *reap_alloc_context        = NULL;
+static void (*reap_acquire_fn)(void *) = NULL;
+static void (*reap_release_fn)(void *) = NULL;
+
 static void
 reap_worker(void *unused)
 {
@@ -48,11 +52,17 @@ reap_worker(void *unused)
 			// We process our list of nodes while not holding
 			// the lock.
 			nni_mtx_unlock(&reap_mtx);
+			if (reap_acquire_fn != NULL) {
+				reap_acquire_fn(reap_alloc_context);
+			}
 			while (node != NULL) {
 				void *ptr;
 				ptr  = ((char *) node) - offset;
 				node = node->rn_next;
 				func(ptr);
+			}
+			if (reap_release_fn != NULL) {
+				reap_release_fn(reap_alloc_context);
 			}
 			nni_mtx_lock(&reap_mtx);
 		}
@@ -133,4 +143,15 @@ nni_reap_sys_fini(void)
 
 	// NB: The subsystem linkages remain in place.  We don't need
 	// to reinitialize them across future initializations.
+}
+
+void
+nni_reap_set_alloc_context(
+    void *context, void (*acquire_fn)(void *), void (*release_fn)(void *))
+{
+	nni_mtx_lock(&reap_mtx);
+	reap_alloc_context = context;
+	reap_acquire_fn    = acquire_fn;
+	reap_release_fn    = release_fn;
+	nni_mtx_unlock(&reap_mtx);
 }

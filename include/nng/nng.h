@@ -1346,6 +1346,11 @@ typedef struct {
 	void *(*malloc_fn)(size_t);
 	void *(*calloc_fn)(size_t, size_t);
 	void (*free_fn)(void *, size_t);
+
+	// Optional allocator context and reaper synchronization callbacks
+	void *allocator_context;
+	void (*reap_acquire_fn)(void *allocator_context);
+	void (*reap_release_fn)(void *allocator_context);
 } nng_init_params;
 
 // Initialize the library.  May be called multiple times, but
