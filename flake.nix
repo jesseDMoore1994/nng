@@ -41,7 +41,7 @@
         # '';
       };
   in rec {
-    packages.x86_64-linux.nng = nng;
+    packages.nng = nng;
     defaultApp = inputs.utils.lib.mkApp { drv = defaultPackage; };
     defaultPackage = nng;
     devShell = pkgs.mkShell {
