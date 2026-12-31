@@ -21,10 +21,13 @@
           pkgs.ninja
           mbedtls.defaultPackage.${system}.out
         ];
+        propagatedBuildInputs = [
+          mbedtls.defaultPackage.${system}.out
+        ];
 
         cmakeFlags = [
           "-G Ninja"
-          "-D-DNNG_ENABLE_TLS=ON"
+          "-DNNG_ENABLE_TLS=ON"
         ];
         # buildPhase = ''
         #   mkdir build
