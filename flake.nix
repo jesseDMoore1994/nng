@@ -28,20 +28,8 @@
         cmakeFlags = [
           "-G Ninja"
           "-DNNG_ENABLE_TLS=ON"
+          "-DNNG_TLS_ENGINE=mbed"
         ];
-        # buildPhase = ''
-        #   mkdir build
-        #   cd build
-        #   MBEDTLS_ROOT_DIR=${mbedtls.defaultPackage.${system}.out}
-        #   cmake -G Ninja -DNNG_ENABLE_TLS=ON ..
-        #   ninja
-        # '';
-        # dontUseCmakeConfigure = true;
-        # installPhase = ''
-        #   mkdir tmp $out
-        #   DESTDIR=$(realpath tmp) ninja install
-        #   cp -r tmp/var/empty/local/* $out
-        # '';
       };
   in rec {
     packages.nng = nng;
